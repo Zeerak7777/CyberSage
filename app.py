@@ -267,20 +267,23 @@ def build_retriever(pdf_path:str):
     return vectorstore.as_retriever(search_kwargs = {'k':4})
 
 
+# The PDFs sit in the same folder as this file.
+DOCS_DIR = os.path.dirname(os.path.abspath(__file__))
+
 @st.cache_resource(show_spinner="Indexing the three PDF documents. This takes a minute on first launch.")
 def load_retrievers():
     return (
-        build_retriever("/Users/zeerakkhan/Desktop/Langraph/CSIT_III-II_CRYPTOGRAPHY AND NETWORK SECURITY DIGITAL NOTES (1).pdf"),
-        build_retriever("/Users/zeerakkhan/Desktop/Langraph/OWASP_Testing_Guide_v4.pdf"),
-        build_retriever("/Users/zeerakkhan/Desktop/Langraph/Federal_Government_Cybersecurity_Incident_and_Vulnerability_Response_Playbooks_508C.pdf"),
+        build_retriever(os.path.join(DOCS_DIR, "CSIT_III-II_CRYPTOGRAPHY AND NETWORK SECURITY DIGITAL NOTES (1).pdf")),
+        build_retriever(os.path.join(DOCS_DIR, "OWASP_Testing_Guide_v4.pdf")),
+        build_retriever(os.path.join(DOCS_DIR, "Federal_Government_Cybersecurity_Incident_and_Vulnerability_Response_Playbooks_508C.pdf")),
     )
 
 try:
     network_retriever, owasp_retriever, incident_retriever = load_retrievers()
 except Exception as _exc:
     st.error(
-        "The documents could not be loaded. Check that the three PDF paths in this file "
-        f"exist on your machine.\n\nDetails: {_exc}"
+        "The documents could not be loaded. Check that the three PDFs are in the same "
+        f"folder as app.py.\n\nDetails: {_exc}"
     )
     st.stop()
 
